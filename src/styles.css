@@ -1,0 +1,395 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Precision Chiropractic & Spine Clinic — design system.
+ * Premium medical palette: deep clinical blues + healing teals + soft neutrals.
+ * All colors defined once here; components consume via Tailwind utilities.
+ */
+
+@theme inline {
+  /* Fonts */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Semantic shadcn tokens (kept for shadcn components) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* Brand palette — Primary (clinical blue) */
+  --color-primary-50: #eef6ff;
+  --color-primary-100: #d8ecff;
+  --color-primary-200: #b3d8ff;
+  --color-primary-300: #7dbcfd;
+  --color-primary-400: #4097f8;
+  --color-primary-500: #1a75e8;
+  --color-primary-600: #0d5ccc;
+  --color-primary-700: #0d49a5;
+  --color-primary-800: #103e87;
+  --color-primary-900: #13366d;
+  --color-primary-950: #0c2248;
+
+  /* Sky (brighter blue accent — used for icons, badges, highlights).
+     Kept under the legacy "teal-*" token names so every existing utility
+     class (bg-teal-500, text-teal-400, etc.) still works, but the actual
+     color is a brighter tint of the brand blue, never teal/green. */
+  --color-teal-50: #eff8ff;
+  --color-teal-100: #dbeeff;
+  --color-teal-200: #b8ddff;
+  --color-teal-300: #86c5ff;
+  --color-teal-400: #52a6f7;
+  --color-teal-500: #2b87e0;
+  --color-teal-600: #1f6bc4;
+  --color-teal-700: #1b56a0;
+  --color-teal-800: #1a4680;
+  --color-teal-900: #193b69;
+  --color-teal-950: #0f2340;
+
+  /* Neutral (slate) */
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+  --color-neutral-950: #020617;
+
+  /* Elevation */
+  --shadow-card: 0 2px 16px 0 rgba(15, 23, 42, 0.08);
+  --shadow-card-hover: 0 8px 32px 0 rgba(15, 23, 42, 0.14);
+  --shadow-hero: 0 24px 64px 0 rgba(13, 92, 204, 0.18);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-neutral-800);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--color-primary-600);
+    color: #fff;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+  }
+  .btn-primary:hover {
+    background-color: var(--color-primary-700);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
+  .btn-primary:active {
+    transform: scale(0.95);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid var(--color-primary-600);
+    color: var(--color-primary-600);
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+    background: transparent;
+  }
+  .btn-outline:hover {
+    background-color: var(--color-primary-600);
+    color: #fff;
+  }
+  .btn-outline:active {
+    transform: scale(0.95);
+  }
+
+  .btn-white {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #fff;
+    color: var(--color-primary-700);
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+  }
+  .btn-white:hover {
+    background-color: var(--color-neutral-50);
+  }
+  .btn-white:active {
+    transform: scale(0.95);
+  }
+
+  .section-tag {
+    display: inline-block;
+    color: var(--color-primary-600);
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-heading {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-neutral-900);
+    font-size: 1.875rem;
+    line-height: 1.2;
+  }
+  @media (min-width: 768px) {
+    .section-heading {
+      font-size: 2.25rem;
+    }
+  }
+
+  .section-subheading {
+    color: var(--color-neutral-500);
+    font-size: 1.125rem;
+    line-height: 1.625;
+  }
+
+  .card {
+    background-color: #fff;
+    border-radius: 1rem;
+    box-shadow: var(--shadow-card);
+    transition: all 0.3s;
+  }
+  .card:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* ---- Section background system ----
+     A small vocabulary of backgrounds so consecutive sections never repeat
+     the same flat tone. Use one per section, alternating down the page. */
+
+  /* Plain white — the "rest" state between richer sections */
+  .section-white {
+    background-color: #fff;
+  }
+
+  /* Very light, warm-blue tinted surface (not just gray) */
+  .section-tint {
+    background-color: var(--color-primary-50);
+  }
+
+  /* Soft directional wash from light blue into white */
+  .section-wash {
+    background-image: linear-gradient(180deg, var(--color-primary-50) 0%, #fff 100%);
+  }
+
+  /* Section with a soft radial highlight glow, on white */
+  .section-glow {
+    position: relative;
+    background-color: #fff;
+    isolation: isolate;
+  }
+  .section-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      radial-gradient(
+        circle at 12% 8%,
+        color-mix(in oklab, var(--color-primary-100) 70%, transparent) 0%,
+        transparent 45%
+      ),
+      radial-gradient(
+        circle at 88% 92%,
+        color-mix(in oklab, var(--color-teal-100) 60%, transparent) 0%,
+        transparent 45%
+      );
+  }
+
+  /* Minimal medical-inspired dot grid, layered on a light blue tint */
+  .section-pattern {
+    position: relative;
+    background-color: var(--color-primary-50);
+  }
+  .section-pattern::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.6;
+    background-image: radial-gradient(var(--color-primary-200) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: linear-gradient(180deg, black, transparent 85%);
+    mask-image: linear-gradient(180deg, black, transparent 85%);
+  }
+  .section-pattern > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Deep brand-blue section (dark hero / emphasis blocks) */
+  .section-dark {
+    background-image: linear-gradient(
+      135deg,
+      var(--color-primary-950) 0%,
+      var(--color-primary-900) 55%,
+      var(--color-primary-800) 100%
+    );
+  }
+
+  /* Reusable soft corner glows for decorative blur orbs inside a section */
+  .bg-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(64px);
+    pointer-events: none;
+  }
+
+  /* Stat / trust chip used across trust-building sections */
+  .stat-chip {
+    background-color: #fff;
+    border: 1px solid var(--color-neutral-100);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-card);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  /* Testimonial card */
+  .testimonial-card {
+    background-color: #fff;
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-card);
+    padding: 1.75rem;
+    border: 1px solid var(--color-neutral-100);
+    transition:
+      box-shadow 0.3s,
+      transform 0.3s;
+  }
+  .testimonial-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+
+  /* Faint dot-grid overlay for dark hero sections — gives each hero a bit
+     more texture without adding weight, and lets pages vary the orb colors
+     around it so they don't all look like the exact same copy-pasted block */
+  .hero-pattern {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(circle at 50% 0%, black 0%, transparent 70%);
+    mask-image: radial-gradient(circle at 50% 0%, black 0%, transparent 70%);
+  }
+
+  /* Small trust badge (certifications, awards, memberships strip) */
+  .trust-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--color-primary-50);
+    color: var(--color-primary-700);
+    border: 1px solid var(--color-primary-100);
+    border-radius: 9999px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
